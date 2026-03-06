@@ -1,0 +1,36 @@
+<div class="container mt-5 mb-5 pb-5">
+  <h2 class="neon-text mb-4">{{ produto.id ? 'UPDATE_SYSTEM' : 'NEW_ENTRY' }}</h2>
+  <form (ngSubmit)="salvarProduto()">
+
+    <div class="mb-3">
+      <label class="form-label text-uppercase">Nome do Produto</label>
+      <input type="text" class="form-control neon-input" [(ngModel)]="produto.produto" name="produto" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label text-uppercase">Descrição</label>
+      <textarea class="form-control neon-input" [(ngModel)]="produto.descricao" name="descricao" required></textarea>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label text-uppercase">Escolha a Foto do Produto</label>
+      <select class="form-select neon-input mb-3" [(ngModel)]="produto.foto" name="foto" required style="cursor: pointer;">
+        <option value="" disabled selected>-- Clique aqui para selecionar uma imagem --</option>
+        <option *ngFor="let img of imagensDisponiveis" [value]="img">{{ img }}</option>
+      </select>
+
+      <div *ngIf="produto.foto" class="text-center p-4" style="border: 1px dashed #ff003c; background-color: #121214;">
+        <p class="text-uppercase mb-2" style="color: #ff003c; font-size: 0.8rem; letter-spacing: 2px;">Visualização da Imagem</p>
+        <img [src]="'/assets/imagens/' + produto.foto" alt="Preview" style="max-width: 200px; max-height: 200px; border: 2px solid #ff003c; box-shadow: 0 0 15px rgba(255, 0, 60, 0.4); object-fit: cover;">
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label text-uppercase">Preço</label>
+      <input type="number" class="form-control neon-input" [(ngModel)]="produto.preco" name="preco" required>
+    </div>
+
+    <button type="submit" class="btn btn-neon me-3">{{ produto.id ? 'Atualizar' : 'Cadastrar' }}</button>
+    <a routerLink="/painel-principal" class="btn btn-neon" style="border-color: #555; color: #aaa;">Cancelar</a>
+  </form>
+</div>

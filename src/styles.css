@@ -1,1 +1,90 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap');
+
+body {
+  background-color: #0a0a0c; /* Preto profundo */
+  color: #e0e0e0;
+  font-family: 'Rajdhani', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+/* Títulos com brilho Neon Vermelho */
+.neon-text {
+  color: #ff003c;
+  text-transform: uppercase;
+  font-weight: 700;
+  text-shadow: 0 0 5px rgba(255, 0, 60, 0.5), 0 0 15px rgba(255, 0, 60, 0.5);
+}
+
+/* Navbar Moderna */
+.navbar-custom {
+  background-color: #121214 !important;
+  border-bottom: 2px solid #ff003c;
+  box-shadow: 0 4px 15px rgba(255, 0, 60, 0.2);
+}
+
+.navbar-custom .navbar-brand {
+  color: #ff003c !important;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.navbar-custom .nav-link {
+  color: #e0e0e0 !important;
+  transition: 0.3s;
+}
+
+.navbar-custom .nav-link:hover {
+  color: #ff003c !important;
+  text-shadow: 0 0 8px #ff003c;
+}
+
+/* Botões Estilo Cyberpunk */
+.btn-neon {
+  background-color: transparent;
+  color: #ff003c;
+  border: 1px solid #ff003c;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-radius: 0; /* Bordas retas e modernas */
+  transition: all 0.3s ease;
+}
+
+.btn-neon:hover {
+  background-color: #ff003c;
+  color: #0a0a0c;
+  box-shadow: 0 0 15px #ff003c, 0 0 30px rgba(255, 0, 60, 0.5);
+}
+
+.btn-neon-danger {
+  border-color: #ff4d4d;
+  color: #ff4d4d;
+}
+
+.btn-neon-danger:hover {
+  background-color: #ff4d4d;
+  color: #0a0a0c;
+  box-shadow: 0 0 15px #ff4d4d;
+}
+
+/* Tabela e Formulários Escuros com foco Vermelho */
+.table-custom {
+  --bs-table-bg: #121214;
+  --bs-table-color: #e0e0e0;
+  border-color: #333;
+}
+
+.form-control.neon-input {
+  background-color: #121214;
+  border: 1px solid #333;
+  color: #fff;
+  border-radius: 0;
+}
+
+.form-control.neon-input:focus {
+  border-color: #ff003c;
+  box-shadow: 0 0 10px rgba(255, 0, 60, 0.5);
+  background-color: #1a1a1d;
+  color: #fff;
+}

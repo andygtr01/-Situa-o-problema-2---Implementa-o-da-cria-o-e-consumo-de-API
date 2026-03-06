@@ -1,0 +1,30 @@
+<div class="container mt-5">
+  <h2 class="neon-text mb-4">Lista de Produtos</h2>
+  <table class="table table-bordered table-custom">
+    <thead class="table-dark">
+      <tr class="text-uppercase" style="color: #ff003c;">
+        <th>ID</th>
+        <th>Imagem</th>
+        <th>Produto</th>
+        <th>Descrição</th>
+        <th>Preço</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let produto of produtos">
+        <td>{{ produto.id }}</td>
+        <td>
+          <img [src]="'assets/imagens/' + produto.foto" alt="{{ produto.produto }}" width="60" height="60">
+        </td>
+        <td>{{ produto.produto }}</td>
+        <td>{{ produto.descricao }}</td>
+        <td>R$ {{ produto.preco }}</td>
+        <td>
+          <button class="btn btn-primary btn-sm me-2" (click)="editarProduto(produto.id)">Editar</button>
+          <button class="btn btn-danger btn-sm" (click)="excluirProduto(produto.id)">Excluir</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
